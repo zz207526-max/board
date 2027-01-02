@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>紙上看板</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="紙上看板">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--mute:#666;--line:#e2e2e2;--rule:#191919;--up:#1b64be;--dn:#c22f30;--fill:#257de0;--track:#dbe9fb;--warn:#8a5a00}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--mute:#9c9c9c;--line:#333;--rule:#efefef;--up:#6aabf1;--dn:#f08a8a;--fill:#338ced;--track:#1f3550;--warn:#fbb315}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans TC","Microsoft JhengHei UI","PingFang TC",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1180px;margin:0 auto;padding:40px 32px 96px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap}
+h1{font-size:20px;margin:0;font-weight:700}
+h2{font-size:22px;margin:0;font-weight:700;line-height:1.3}
+h3{font-size:15px;margin:32px 0 4px;font-weight:700}
+p{margin:0}.mute,small{color:var(--mute);font-size:13px}
+#msg{color:var(--dn);margin-top:12px}#msg:empty{display:none}
+.top{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;margin:40px 0 72px;align-items:end}
+.big{font-size:clamp(50px,5.8vw,64px);line-height:1.25;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.big span{font-size:26px;letter-spacing:0;margin-left:12px}
+.side{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto 1fr;gap:6px 24px;margin:0;align-items:baseline;border-top:1px solid var(--line);padding-top:16px}
+.side dt{color:var(--mute);white-space:nowrap}.side dd{margin:0;font-variant-numeric:tabular-nums}
+section{border-top:2px solid var(--rule);padding-top:14px;margin-top:64px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;flex-wrap:wrap;margin-bottom:14px}
+.x{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:400;font-size:13px;color:var(--mute);text-align:left;padding:6px 16px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 16px 9px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+th.r,td.r{text-align:right}th:last-child,td:last-child{padding-right:0}
+tr.g td{border-bottom:1px solid var(--line);padding-top:26px;color:var(--mute);font-size:13px}
+tbody tr.g:first-child td{padding-top:10px}
+td b{font-weight:700}.nw{white-space:nowrap}.up{color:var(--up)}.dn{color:var(--dn)}.warn{color:var(--warn)}
+.m{display:inline-block;width:92px;height:6px;border-radius:3px;background:var(--track);overflow:hidden;vertical-align:middle;margin-right:10px}
+.m i{display:block;height:100%;background:var(--fill)}
+.two{display:grid;grid-template-columns:7fr 5fr;gap:0 64px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px 64px;align-items:start}tr.s td{padding-top:22px;font-weight:700}tr.s small{font-weight:400}tr.b td{padding-top:34px;font-size:18px;font-weight:700;border-bottom:2px solid var(--rule)}
+.ev{display:grid;grid-template-columns:104px 1fr;gap:0 16px;border-bottom:1px solid var(--line);padding:9px 0}
+.ev small{white-space:nowrap}
+.ev div div{display:flex;justify-content:space-between;gap:16px}
+details{margin-top:24px}summary{cursor:pointer;padding:6px 0;font-weight:700}
+summary:focus-visible{outline:2px solid var(--fill);outline-offset:3px}
+.prog{columns:3;column-gap:48px;margin:0;padding:0;list-style:none}
+.prog li{break-inside:avoid;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}
+.empty{color:var(--mute);padding:14px 0}
+@media (max-width:820px){
+ main{padding:24px 18px 64px}.top,.two,.pair{grid-template-columns:1fr}.top{margin:28px 0 40px}.side{grid-template-columns:auto 1fr}.big{font-size:54px}.big span{font-size:21px;margin-left:8px}
+ .ev{grid-template-columns:78px 1fr;gap:0 10px}.prog{columns:1}section{margin-top:48px}
+ .fold thead{display:none}.fold,.fold tbody{display:block}
+ .fold tr{display:grid;grid-template-columns:1fr auto;gap:0 16px;border-bottom:1px solid var(--line);padding:10px 0}
+ .fold td{border:0;padding:0}.fold td.hide{display:none}
+ .fold td.full{order:1;grid-column:1/-1;color:var(--mute);font-size:13px;text-align:left}.fold td.full:empty{display:none}
+ .fold tr.s{padding:20px 0 6px}.fold tr.s td{padding:0}.fold tr.b{padding:32px 0 6px;border-bottom:2px solid var(--rule)}.fold tr.b td{border:0;padding:0}
+ .fold tr.g{display:block;padding:24px 0 6px}.fold tr.g td{padding:0;border:0}
+ .fold td.full.r{text-align:left}
+ .fold td[data-l]::before{content:attr(data-l) " "}
+}
+
+nav{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-top:24px}
+nav a{color:var(--mute);text-decoration:none;padding:10px 0;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav a[aria-current]{color:var(--ink);font-weight:700;border-color:var(--ink)}nav a:focus-visible{outline:2px solid var(--fill);outline-offset:2px}
+.pg{display:none}.pg.on{display:block}section{border-top:0;padding-top:0;margin-top:40px}.pg>section:first-child{margin-top:36px}.top{margin-bottom:56px}
+@media (max-width:820px){main{padding-bottom:110px}.top{margin-bottom:36px}
+ nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);margin:0;gap:0;border:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ nav a{flex:1;text-align:center;padding:15px 0;margin:0;border:0;font-size:14px}}
+</style>
+</head>
+<body><main>
+<header><h1>紙上看板</h1><p class="mute">全部是紙上，沒有真錢・<span id="at">讀取中</span></p></header>
+<nav aria-label="分頁"><a href="#hold">持倉</a><a href="#hist">歷史</a><a href="#prog">進度</a><a href="#poly">Poly</a><a href="#plan">行程</a><a href="#run">程式</a></nav>
+<p id="msg" role="alert"></p>
+<div class="pg" id="p-hold"><p class="mute" id="both"></p><div class="top"><div><p class="mute">第一主線：原本的策略合成一本，1,000U 開始</p><p class="big" id="big">—</p><p class="mute" id="sub"></p></div><div><p class="mute">第二主線：抓暴漲做多，1,000U 開始</p><p class="big" id="big2">—</p><p class="mute" id="sub2"></p></div><dl class="side" id="side"></dl></div>
+<div class="pair"><table><tbody id="by"></tbody></table><table><tbody id="by2"></tbody></table></div><section><div class="sh"><h2>現在抱著</h2><p class="mute" id="posn"></p></div><table class="fold"><thead><tr><th>幣</th><th>策略</th><th class="r">進場</th><th class="r">現在</th><th class="r">損益</th><th class="r">金額</th><th class="r">停損</th><th class="r">平倉</th></tr></thead><tbody id="pos"></tbody></table><details><summary id="pos2n">觀察單</summary><table class="fold"><thead><tr><th>幣</th><th>策略</th><th class="r">進場</th><th class="r">現在</th><th class="r">損益</th><th class="r">金額</th><th class="r">停損</th><th class="r">平倉</th></tr></thead><tbody id="pos2"></tbody></table></details></section></div>
+<div class="pg" id="p-hist"><section><div class="sh"><h2>歷史倉</h2><p class="mute" id="hs"></p></div><table class="fold"><thead><tr><th>幣</th><th colspan="2">進場 → 出場</th><th>價格</th><th class="r">損益</th><th class="r">原因</th></tr></thead><tbody id="cl"></tbody></table>
+<details><summary id="cl3n">對照用的帳本</summary><table class="fold"><thead><tr><th>幣</th><th colspan="2">進場 → 出場</th><th>價格</th><th class="r">損益</th><th class="r">原因</th></tr></thead><tbody id="cl3"></tbody></table></details>
+<details><summary id="cl2n">觀察單</summary><table class="fold"><thead><tr><th>幣</th><th colspan="2">進場 → 出場</th><th>價格</th><th class="r">損益</th><th class="r">原因</th></tr></thead><tbody id="cl2"></tbody></table></details>
+<details><summary id="prn">兩家價差</summary><table class="fold"><thead><tr><th>幣</th><th>兩家</th><th>進場 → 出場</th><th class="r">扣費後</th></tr></thead><tbody id="pr"></tbody></table></details>
+<details><summary id="pdn">Poly 收掉的盤</summary><table class="fold"><thead><tr><th>盤</th><th>版本</th><th>開始 → 收掉</th><th class="r">估領獎金</th><th class="r">被吃單損益</th><th class="r">原因</th></tr></thead><tbody id="pd"></tbody></table></details></section></div>
+<div class="pg" id="p-prog"><section><div class="sh"><h2>每一支的進度</h2><p class="mute">滿了筆數或到期才下結論</p></div><table class="fold"><thead><tr><th>策略</th><th class="r">成績</th><th>進度</th><th class="r">勝率</th><th>抱著</th><th class="r">紀錄更新</th></tr></thead><tbody id="st"></tbody></table><details><summary id="st2n">觀察中的</summary><table class="fold"><thead><tr><th>策略</th><th class="r">成績</th><th>進度</th><th class="r">勝率</th><th>抱著</th><th class="r">紀錄更新</th></tr></thead><tbody id="st2"></tbody></table></details></section></div>
+<div class="pg" id="p-poly"><section><div class="sh"><h2>Poly</h2><p class="mute">掛單領獎金，2027-01-22 22:00 才判，中途不改</p></div>
+<table class="fold"><thead><tr><th>版本</th><th class="r">成績</th><th class="r">估領獎金</th><th class="r">被吃單損益</th><th class="r">掛幾盤</th><th class="r">手上有貨</th></tr></thead><tbody id="poly"></tbody></table>
+<p class="mute" style="margin-top:10px">成績＝獎金打折後＋被吃單損益。獎金是估的，前四版打 5 折，穩定獎池兩版打 3 折。</p>
+<details><summary id="pgs">手上留著的盤</summary><table class="fold"><thead><tr><th>盤</th><th>版本</th><th>方向</th><th class="r">份數</th><th class="r">現在價</th><th class="r">損益</th></tr></thead><tbody id="pg"></tbody></table></details>
+<details><summary>只在記錄盤口的 9 支，到期才算成績</summary><table class="fold"><thead><tr><th>記錄</th><th>最新狀態</th><th class="r">錄到</th><th class="r">更新</th></tr></thead><tbody id="rec"></tbody></table></details></section></div>
+<div class="pg" id="p-plan"><section><h2 style="margin-bottom:10px">接下來</h2><div id="ev"></div></section></div>
+<div class="pg" id="p-run"><section><div class="sh"><h2>研究和程式</h2><p class="mute" id="hn"></p></div><table class="fold"><tbody id="res"></tbody></table>
+<details><summary>上線標準</summary><table class="fold"><tbody id="gate"></tbody></table></details>
+<details id="hd"><summary>每支程式的更新時間</summary><ul class="prog" id="health"></ul></details></section></div>
+</main>
+<script>
+const $=i=>document.getElementById(i),E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const z=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23",weekday:"short"});
+const D=t=>{const o={};z.formatToParts(new Date(t*1e3)).forEach(p=>o[p.type]=p.value);return o};
+const day=t=>{const o=D(t);return +o.month+"/"+ +o.day},hm=t=>{const o=D(t);return o.hour+":"+o.minute},wk=t=>"週"+{Sun:"日",Mon:"一",Tue:"二",Wed:"三",Thu:"四",Fri:"五",Sat:"六"}[D(t).weekday];
+const sg=(x,d=1)=>(x>0?"+":x<0?"−":"")+Math.abs(x).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const cl=(x,d=4)=>{const r=Math.round(x*10**d);return r>0?"up":r<0?"dn":""};
+const pc=(x,d=1)=>x==null?"—":`<span class="${cl(x,d+2)}">${sg(+(x*100).toFixed(d)||0,d)}%</span>`,uu=(x,d=1)=>x==null?"—":`<span class="${cl(x,d)}">${sg(+x.toFixed(d)||0,d)}U</span>`;
+const px=x=>x==null?"—":x>=100?x.toLocaleString("en-US",{maximumFractionDigits:1}):x>=.001?String(+x.toPrecision(4)):x.toFixed(9).replace(/0+$/,"");
+const ago=s=>s==null?"沒有檔案":s<90?"剛剛":s<5400?Math.round(s/60)+" 分鐘前":s<172800?Math.round(s/3600)+" 小時前":Math.round(s/86400)+" 天前";
+const left=s=>s<3600?Math.max(1,Math.round(s/60))+" 分鐘後":s<172800?Math.round(s/3600)+" 小時後":Math.round(s/86400)+" 天後";
+const groups=(a,k,f,n,t)=>{let g="",h="";for(const x of a){if(x[k]!==g){g=x[k];h+=`<tr class="g"><td colspan="${n}">${E(t[g]||g)}</td></tr>`}h+=f(x)}return h};
+const GN={"主線":"主線，算成績","主線二":"第二主線：抓暴漲做多，自己一本 1,000U","專支":"單獨開的帳本","觀察":"觀察單，不算主線成績"};
+const byt=b=>Object.entries(b||{}).sort((x,y)=>Math.abs(y[1].pnl)-Math.abs(x[1].pnl)).map(([n,g])=>`<tr><td>${E(n)}</td><td class="mute nw">已平 ${g.closed}、抱著 ${g.open}</td><td class="r nw">${uu(g.pnl)}</td></tr>`).join("");
+function draw(d){
+ const now=d.at,m=d.main,bad=[];
+ const late=Date.now()/1e3-now;$("at").textContent="更新 "+(late>43200?day(now)+" ":"")+hm(now);if(late>1500)bad.push(`電腦可能沒開，這是 ${day(now)} ${hm(now)} 的數字。`);
+ const a=d.all;if(a){$("big").innerHTML=a.nav.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+`U<span>${pc(a.nav/1000-1,2)}</span>`;$("sub").innerHTML=`已平倉 ${a.closed} 筆，抱著 ${a.open} 筆，最深回撤 ${(a.dd*100).toFixed(1)}%`;
+  $("by").innerHTML=byt(a.by)}
+ else if(m){$("big").innerHTML=m.total.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+`U<span>${pc(m.ret,2)}</span>`;$("sub").innerHTML=`已平倉 ${m.closed} 筆${m.closed?" "+uu(m.nav-1000):""}，抱著的 ${m.open} 筆浮動 ${uu(m.float)}`}
+ const ho=d.health.filter(x=>!x.ok),s=[];
+ const bo=d.both;if(bo)$("both").innerHTML=`兩條主線合成一本，1,000U 開始：<b>${bo.nav.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})}U</b>（${pc(bo.ret,2)}），抱著 ${bo.open} 筆，01-02 起最深回撤 ${(bo.dd*100).toFixed(1)}%${bo.demo?`<br>BingX 模擬盤真的送單：第一主線抱 ${bo.demo.a[0]} 筆、平 ${bo.demo.a[1]} 筆；三線完整版抱 ${bo.demo.b[0]} 筆、平 ${bo.demo.b[1]} 筆、${bo.demo.b[2]>=0?"+":""}${bo.demo.b[2].toFixed(2)}U${bo.demo.warn?"　⚠️ 對帳有問題":""}`:""}`;
+ const m2=d.main2;if(m2){$("big2").innerHTML=m2.nav.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+`U<span>${pc(m2.ret,2)}</span>`;$("by2").innerHTML=byt(m2.by);$("sub2").innerHTML=`已平倉 ${m2.closed} 筆，抱著 ${m2.open} 筆，最深回撤 ${(m2.dd*100).toFixed(1)}%`}
+ if(d.sim)s.push(["模擬實盤",`${d.sim.nav.toLocaleString("en-US",{maximumFractionDigits:1})}U ${pc(d.sim.ret,2)}`]);
+ if(d.gate)s.push(["上線標準",`${d.gate.ok}／4 條`]);
+ s.push(["現在抱著",`主線 ${d.pos.filter(p=>p.g=="主線").length}、第二主線 ${d.pos.filter(p=>p.g=="主線二").length}、專支 ${d.pos.filter(p=>p.g=="專支").length}、觀察 ${d.pos.filter(p=>p.g=="觀察").length} 筆`]);
+ if(d.poly.length)s.push(["Poly",`${d.poly.length} 個版本，手上 ${d.pg.length} 個盤有貨`]);
+ s.push(["程式",ho.length?`<span class="dn">${ho.length} 支沒更新：${E(ho.map(x=>x.n).join("、"))}</span>`:`${d.health.length} 支都正常`]);
+ $("side").innerHTML=s.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("");
+ if(d.bad.length)bad.push("有幾塊讀不到："+d.bad.join("；"));$("msg").textContent=bad.join("　");
+ $("posn").textContent="損益含對沖的 ETH，由各支程式自己算，幾分鐘更新一次";
+ const pf=p=>`<tr><td><b>${E(p.sym)}</b> ${p.side>0?"多":"空"}</td><td class="full">${E(p.name)}${p.note?`<small>・${E(p.note)}</small>`:""}</td><td class="r hide">${px(p.px)}</td><td class="r hide">${px(p.cur)}</td><td class="r nw">${pc(p.ret)}${p.pnl!=null?` <small>${uu(p.pnl)}</small>`:""}</td><td class="r hide">${p.u?p.u.toFixed(0)+"U":"—"}</td><td class="r hide">${px(p.stop)}</td><td class="r nw full" data-l="">${p.end?`${day(p.end)} ${hm(p.end)} <small>${p.end>now?left(p.end-now):"等平倉"}</small>`:"看條件"}</td></tr>`,O=d.pos.filter(p=>p.g=="觀察"),A=d.pos.filter(p=>p.g!="觀察");
+ $("pos").innerHTML=groups(A,"g",pf,8,GN)||`<tr><td class="empty">現在沒有持倉。</td></tr>`;$("pos2").innerHTML=O.map(pf).join("");$("pos2n").textContent=`觀察單 ${O.length} 筆，不算成績`;
+ const sf=x=>{const v=x.nav!=null?`${x.nav.toLocaleString("en-US",{maximumFractionDigits:1})}U <small>${pc(x.ret,2)}</small>`:x.val!=null?uu(x.val):x.avg!=null?`每筆 ${pc(x.avg,2)}`:"—";
+  const g=x.need?`<span class="m" aria-hidden="true"><i style="width:${Math.min(100,x.n/x.need*100)}%"></i></span>${x.n}／${x.need} ${x.unit}`:"";
+  return `<tr><td>${E(x.name)}${x.each?` <small class="nw">每筆 ${E(x.each)}</small>`:""}${x.warn?` <span class="warn">⚠ ${E(x.warn)}</span>`:""}</td><td class="r nw">${v}</td><td class="nw full">${g}${x.due?`${g?" ":""}<small>${x.about?"約 "+D(x.due).year+" 年 "+ +D(x.due).month+" 月":day(x.due)+" 看"}</small>`:""}</td><td class="r hide">${x.win!=null?Math.round(x.win*100)+"%":"—"}</td><td class="full">${x.hold?`<small>${E(x.hold)}</small>`:x.open?x.open+" 筆":""}</td><td class="r hide"><small>${ago(x.up)}</small></td></tr>`},Q=d.st.filter(x=>x.g=="觀察");
+ $("st").innerHTML=groups(d.st.filter(x=>x.g!="觀察"),"g",sf,6,GN);$("st2").innerHTML=Q.map(sf).join("");$("st2n").textContent=`觀察中的 ${Q.length} 支`;
+ $("poly").innerHTML=d.poly.map(x=>`<tr><td><b>${E(x.k)}</b> ${E(x.name)}</td><td class="r nw">${uu(x.score)}</td><td class="r nw full" data-l="估領獎金">${x.rew.toFixed(1)}U</td><td class="r nw full" data-l="被吃單損益">${uu(x.pnl)}</td><td class="r hide">${x.n}</td><td class="r full" data-l="手上有貨">${x.open} 盤</td></tr>`).join("");
+ $("pgs").textContent=`手上留著的盤（${d.pg.length} 個，照損益大小排）`;
+ $("pg").innerHTML=d.pg.map(x=>`<tr><td>${E(x.q)}</td><td class="hide">${E(x.k)}</td><td class="full" data-l="版本 ${E(x.k)}">${x.yes?"買「會」":"買「不會」"}</td><td class="r hide">${x.sh.toFixed(0)}</td><td class="r hide">${(x.mid*100).toFixed(1)} 分</td><td class="r nw">${uu(x.pnl)}</td></tr>`).join("");
+ $("rec").innerHTML=(d.rec||[]).map(x=>`<tr><td>${E(x.name)}</td><td class="full"><small>${E(x.line)}</small></td><td class="r nw">${day(x.due)} ${hm(x.due)}</td><td class="r nw full"><small>${ago(x.up)}</small></td></tr>`).join("");
+ const G=new Map;d.ev.forEach(e=>{const k=day(e.t);G.has(k)||G.set(k,[]);G.get(k).push(e)});
+ $("ev").innerHTML=[...G].map(([k,a])=>`<div class="ev"><div>${k} <small>${wk(a[0].t)}</small></div><div>${a.map(e=>`<div><span>${E(e.k)}　${E(e.s)}${e.note?` <small>${E(e.note)}</small>`:""}</span><small class="nw">${hm(e.t)}</small></div>`).join("")}</div></div>`).join("");
+ const span=(a,b)=>{const m=(b-a)/60;return m<60?Math.max(1,Math.round(m))+" 分鐘":m<2880?+(m/60).toFixed(m<600?1:0)+" 小時":+(m/1440).toFixed(1)+" 天"},when=x=>x.t0?`${day(x.t0)} ${hm(x.t0)} → ${day(x.t)} ${hm(x.t)} <small>抱 ${span(x.t0,x.t)}</small>`:`${day(x.t)} ${hm(x.t)}`;
+ const hf=c=>`<tr><td><b>${E(c.sym)}</b> ${c.side>0?"多":"空"}</td><td class="full" colspan="2">${when(c)}</td><td class="full nw">${c.p0?`${px(c.p0)} → ${px(c.p1)}`:""}</td><td class="r nw">${pc(c.ret)}${c.pnl!=null?` <small>${uu(c.pnl,2)}</small>`:""}</td><td class="r nw full">${E(c.why)}</td></tr>`,sh=(n,a,p,nt)=>`<tr class="s"><td>${E(n)}</td><td class="full" colspan="2"><small>${a.length?`已平 ${a.length} 筆，賺 ${a.filter(c=>c.ret>0).length} 筆`:"還沒有平倉"}${nt||""}</small></td><td class="hide"></td><td class="r nw">${p==null?"":uu(p,2)}</td><td class="hide"></td></tr>`,
+  tot=a=>a.some(c=>c.pnl!=null)?a.reduce((s,c)=>s+(c.pnl||0),0):null,bn=c=>c.name.split("（")[0],
+  bk=(t,nav,by,a,f)=>`<tr class="b"><td>${t}</td><td class="full"></td><td class="hide"></td><td class="hide"></td><td class="r nw">${nav.toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})}U</td><td class="hide"></td></tr>`+Object.entries(by).sort((x,y)=>y[1].closed-x[1].closed).map(([n,g])=>{const r=a.filter(c=>f(c)==n),q=tot(r)||0,x=g.pnl-q,nt=g.open?`，抱著 ${g.open} 筆浮動 ${uu(x,2)}`:Math.abs(x)>.05?`，另外手續費和對沖 ${uu(x,2)}`:"";return sh(n,r,g.pnl,nt)+r.map(hf).join("")}).join(""),
+  gr=a=>{const m=new Map;a.forEach(c=>{m.has(c.name)||m.set(c.name,[]);m.get(c.name).push(c)});return [...m].sort((x,y)=>y[1].length-x[1].length).map(([n,r])=>sh(n,r,tot(r))+r.map(hf).join("")).join("")},
+  Hb=d.cl.filter(c=>c.book),H2m=d.cl.filter(c=>c.g=="主線二"),Hx=d.cl.filter(c=>!c.book&&c.g!="主線二"&&c.g!="觀察"),H2=d.cl.filter(c=>c.g=="觀察");
+ $("cl").innerHTML=(a?bk("第一主線",a.nav,a.by,Hb,bn):"")+(d.main2?bk("第二主線",d.main2.nav,d.main2.by||{},H2m,c=>c.name):"");
+ $("cl3").innerHTML=gr(Hx);$("cl3n").textContent=`對照用的帳本 ${Hx.length} 筆，不算進主線`;$("cl2").innerHTML=gr(H2);$("cl2n").textContent=`觀察單 ${H2.length} 筆，不算成績`;
+ $("hs").textContent="照策略分，每支的小計加起來就是上面的大標";
+ $("prn").textContent=`兩家價差 ${d.pairn||0} 筆${d.pairn>300?"，列最近 300 筆":""}`;$("pr").innerHTML=(d.pairs||[]).map(x=>`<tr><td><b>${E(x.sym)}</b> <small>${E(x.n)}</small></td><td class="full">${E(x.pair)}</td><td class="full">${when(x)}</td><td class="r nw">${pc(x.ret,2)}</td></tr>`).join("");
+ $("pdn").textContent=`Poly 收掉的盤 ${d.pdn||0} 個${d.pdn>300?"，列最近 300 個":""}`;$("pd").innerHTML=(d.pdone||[]).map(x=>`<tr><td>${E(x.q)}</td><td class="hide">${E(x.k)}</td><td class="full" data-l="版本 ${E(x.k)}・">${when(x)}</td><td class="r nw full" data-l="估領獎金">${x.rew.toFixed(1)}U</td><td class="r nw">${uu(x.pnl,2)}</td><td class="r full">${E(x.why)}</td></tr>`).join("");
+ $("hn").textContent=ho.length?"":"程式都在更新";
+ $("res").innerHTML=(d.res||[]).map(r=>`<tr><td>${E(r.n)}</td><td class="full">${E(r.v)}</td><td class="r nw">${E(r.s)}</td></tr>`).join("");
+ $("gate").innerHTML=(d.gate?d.gate.rows:[]).map(r=>`<tr><td>${E(r.n)}</td><td class="full">${E(r.v)}</td><td class="r nw">${r.ok?"到了":"還沒"}</td></tr>`).join("");
+ $("health").innerHTML=d.health.map(h=>`<li><span>${h.g=="Poly"?"Poly ":""}${E(h.n)}</span><span class="${h.ok?"mute":"dn"}">${h.end?"已到期":(h.ok?"":"⚠ ")+ago(h.up)}</span></li>`).join("");if(ho.length)$("hd").open=true;
+}
+const WEB=location.hostname.endsWith("github.io"),KEY=(location.hash.match(/^#([\w-]{43})/)||[])[1]||"";
+const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function get(){
+ if(!WEB)return (await fetch("/data.json",{cache:"no-store"})).json();
+ if(!KEY)throw Error("網址不完整，要用整串網址打開。");
+ const r=await fetch("https://raw.githubusercontent.com/"+location.hostname.split(".")[0]+"/board/data/d.txt?t="+Math.floor(Date.now()/6e4),{cache:"no-store"});if(!r.ok)throw Error("數字還沒傳上來，等一下再試。");
+ const b=u8((await r.text()).trim()),k=await crypto.subtle.importKey("raw",u8(KEY.replace(/-/g,"+").replace(/_/g,"/")+"="),"AES-GCM",false,["decrypt"]);
+ const p=await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},k,b.slice(12));
+ return new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream("gzip"))).json()}
+async function go(){try{const d=await get();if(d.err)throw Error(d.err);draw(d)}catch(e){$("msg").textContent=e instanceof TypeError&&WEB?"現在連不上網路，下面是最後一次的畫面。":e instanceof TypeError?"連不上看板程式，下面是最後一次的畫面。重點一次桌面的「紙上看板」就會打開。":"資料讀取出錯："+e.message}}
+const pg=["hold","hist","prog","poly","plan","run"];
+const PRE=KEY?KEY+"/":"";document.querySelectorAll("nav a").forEach(a=>{a.dataset.p=a.hash.slice(1);a.hash="#"+PRE+a.dataset.p});
+function show(){const w=location.hash.split(/[#/]/).pop(),h=pg.includes(w)?w:"hold";pg.forEach(p=>$("p-"+p).classList.toggle("on",p==h));document.querySelectorAll("nav a").forEach(a=>a.dataset.p==h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));scrollTo(0,0)}
+addEventListener("hashchange",show);show();go();setInterval(()=>{if(!document.hidden)go()},WEB?60000:20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)go()});
+</script></body></html>
